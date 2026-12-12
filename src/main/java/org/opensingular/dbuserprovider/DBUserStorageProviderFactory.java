@@ -114,6 +114,8 @@ public class DBUserStorageProviderFactory implements UserStorageProviderFactory<
                                            .label("JDBC Connection Password")
                                            .helpText("JDBC Connection Password")
                                            .type(ProviderConfigProperty.PASSWORD)
+                                           // The PASSWORD type only hides the input in the admin console; Keycloak masks the value in admin REST responses and partial exports only when the property is a secret
+                                           .secret(true)
                                            .defaultValue("password")
                                            .add()
                                            .property()
